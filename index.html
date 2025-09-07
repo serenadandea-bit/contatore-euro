@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contatore di Euro</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        .container { max-width: 600px; margin: auto; padding: 20px; }
+        label { display: block; margin-bottom: 10px; }
+        input { width: 60px; margin-right: 10px; }
+        .result { margin-top: 20px; font-size: 1.2em; font-weight: bold; }
+        img { width: 60px; vertical-align: middle; margin-left: 10px; }
+        button { margin-top: 20px; padding: 10px 20px; font-size: 1em; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Contatore di Euro</h1>
+        <h2>Monete</h2>
+        <label>1 centesimo: <input type="number" id="cent1" value="0" min="0"> <img src="img/1cent.png" alt="1 centesimo"></label>
+        <label>2 centesimi: <input type="number" id="cent2" value="0" min="0"> <img src="img/2cent.png" alt="2 centesimi"></label>
+        <label>5 centesimi: <input type="number" id="cent5" value="0" min="0"> <img src="img/5cent.png" alt="5 centesimi"></label>
+        <label>10 centesimi: <input type="number" id="cent10" value="0" min="0"> <img src="img/10cent.png" alt="10 centesimi"></label>
+        <label>20 centesimi: <input type="number" id="cent20" value="0" min="0"> <img src="img/20cent.png" alt="20 centesimi"></label>
+        <label>50 centesimi: <input type="number" id="cent50" value="0" min="0"> <img src="img/50cent.png" alt="50 centesimi"></label>
+        <label>1 euro: <input type="number" id="euro1" value="0" min="0"> <img src="img/1euro.png" alt="1 euro"></label>
+        <label>2 euro: <input type="number" id="euro2" value="0" min="0"> <img src="img/2euro.png" alt="2 euro"></label>
+
+        <h2>Banconote</h2>
+        <label>5 euro: <input type="number" id="ban5" value="0" min="0"> <img src="img/5euro.jpg" alt="5 euro"></label>
+        <label>10 euro: <input type="number" id="ban10" value="0" min="0"> <img src="img/10euro.jpg" alt="10 euro"></label>
+        <label>20 euro: <input type="number" id="ban20" value="0" min="0"> <img src="img/20euro.jpg" alt="20 euro"></label>
+        <label>50 euro: <input type="number" id="ban50" value="0" min="0"> <img src="img/50euro.jpg" alt="50 euro"></label>
+        <label>100 euro: <input type="number" id="ban100" value="0" min="0"> <img src="img/100euro.jpg" alt="100 euro"></label>
+        <label>200 euro: <input type="number" id="ban200" value="0" min="0"> <img src="img/200euro.jpg" alt="200 euro"></label>
+
+        <button onclick="calcolaTotale()">Calcola Totale</button>
+
+        <div class="result" id="risultato"></div>
+    </div>
+
+    <script>
+        function calcolaTotale() {
+            const valori = {
+                cent1: 0.01, cent2: 0.02, cent5: 0.05, cent10: 0.10,
+                cent20: 0.20, cent50: 0.50, euro1: 1, euro2: 2,
+                ban5: 5, ban10: 10, ban20: 20, ban50: 50, ban100: 100, ban200: 200
+            };
+
+            let totale = 0;
+            for (const id in valori) {
+                totale += parseInt(document.getElementById(id).value) * valori[id];
+            }
+
+            document.getElementById('risultato').innerHTML = `Totale: €${totale.toFixed(2)}`;
+        }
+    </script>
+</body>
+</html>
